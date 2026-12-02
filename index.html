@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sara's Veils</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <h2>Sara's Veils</h2>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#cart">Cart</a></li>
+            <li><a href="#track-order">Track Order</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#login">Login</a></li>
+            <li><a href="#register">Register</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home -->
+    <header id="home">
+        <h1>Welcome to Sara's Veils</h1>
+        <p>Your Beauty, Our Passion</p>
+        <a href="#collections" class="shop-link">Shop Now</a>
+    </header>
+
+    <!-- Collections -->
+    <section class="collections" id="collections">
+        <h2>Our Collections</h2>
+        <p>Choose Your Favorite Style</p>
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+                placeholder="Search for Hijabs or Esdals">
+            <button onclick="searchProducts()">Search</button>
+        </div>
+
+        <div class="cards">
+
+            <div class="card" id="hijabs">
+                <img src="images/veils.jpg" alt="Hijabs">
+                <h3>Hijabs Collection</h3>
+                <p>Beautiful styles for every day.</p>
+                <p class="price">Price: 150 EGP</p>
+                <button onclick="addToCart('Hijabs', 150)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="card" id="esdals">
+                <img src="images/esdal.jpg" alt="Esdals">
+                <h3>Esdals Collection</h3>
+                <p>Comfort and elegance in one place.</p>
+                <p class="price">Price: 580 EGP</p>
+                <button onclick="addToCart('Esdals', 580)">
+                    Add to Cart
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Shopping Cart -->
+    <section id="cart">
+        <h2>Shopping Cart</h2>
+
+        <div id="cart-items">
+            <p>Your cart is empty.</p>
+        </div>
+
+        <h3>Total: <span id="total">0</span> EGP</h3>
+
+        <button onclick="checkout()">Checkout</button>
+        <button onclick="clearCart()">Clear Cart</button>
+
+        <div id="checkout-form" style="display:none;">
+            <h2>Complete Your Order</h2>
+
+            <form onsubmit="placeOrder(event)">
+                <input type="text" id="customerName"
+                    placeholder="Full Name" required>
+
+                <input type="tel" id="customerPhone"
+                    placeholder="Phone Number" required>
+
+                <textarea id="customerAddress"
+                    placeholder="Full Address" required></textarea>
+
+               <select id="paymentMethod" required>
+    <option value="">Select Payment Method</option>
+    <option value="Cash on Delivery">Cash on Delivery</option>
+    <option value="Visa">Visa / Card</option>
+</select>
+
+                <button type="submit">Confirm Order</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Track Order -->
+    <section id="track-order">
+        <h2>Track Your Order</h2>
+        <p>Enter your order number.</p>
+
+        <div class="track-box">
+            <input type="text" id="orderNumber"
+                placeholder="Enter Order Number">
+
+            <button onclick="trackOrder()">Track Order</button>
+        </div>
+
+        <div id="tracking-result"></div>
+        <div class="admin-orders">
+    <h3>Update Order Status</h3>
+
+    <input type="text" id="adminOrderNumber"
+        placeholder="Enter Order Number">
+
+    <select id="newOrderStatus">
+        <option value="Order Received">Order Received</option>
+        <option value="Preparing">Preparing</option>
+        <option value="Shipped">Shipped</option>
+        <option value="Delivered">Delivered</option>
+    </select>
+
+    <button onclick="updateOrderStatus()">
+        Update Status
+    </button>
+
+    <p id="admin-message"></p>
+</div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2>About Sara's Veils</h2>
+        <p>
+            We offer beautiful hijabs and elegant esdals
+            for every woman.
+        </p>
+    </section>
+
+    <!-- Login -->
+    <section id="login">
+        <h2>Login to Your Account</h2>
+        <form onsubmit="loginUser(event)">
+            <input type="text" placeholder="Username" required>
+            <input type="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+    </section>
+
+    <!-- Register -->
+    <section id="register">
+        <h2>Create New Account</h2>
+
+        <form onsubmit="registerUser(event)">
+            <input type="text" placeholder="Full Name" required>
+            <input type="text" placeholder="Username" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="password" placeholder="Password" required>
+
+            <select required>
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+
+            <select required>
+                <option value="">Select Nationality</option>
+                <option>Egyptian</option>
+                <option>Saudi</option>
+                <option>Other</option>
+            </select>
+
+            <button type="submit">Create Account</button>
+        </form>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>We are happy to hear from you!</p>
+
+        <div class="contact-info">
+            <p>
+                WhatsApp:
+                <a href="https://wa.me/201040798489" target="_blank">
+                    01040798489
+                </a>
+            </p>
+
+            <p>
+                Email:
+                <a href="mailto:Sarrraalaa56@gmail.com">
+                    Sarrraalaa56@gmail.com
+                </a>
+            </p>
+
+            <p>
+                Instagram:
+                <a href="https://www.instagram.com/sara_veils?evlk=MW1ldHZobGkwM2Z0OQ=="
+                   target="_blank">
+                    Sara's Veils Instagram
+                </a>
+            </p>
+
+            <p>
+                Facebook:
+                <a href="https://www.facebook.com/share/1Pzoh8vwws/"
+                   target="_blank">
+                    Sara's Veils Facebook
+                </a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Sara's Veils. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
